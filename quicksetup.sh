@@ -13,6 +13,11 @@ APT_UPDATED=false
 PACKAGE_MANAGER=""
 DISTRO="Unknown Linux distribution"
 
+read -rp "Are you using a Mac M3? (y/N): " MAC_M3
+if [[ "$MAC_M3" =~ ^[Yy]$ ]]; then
+    sed -i 's/NORMAL_WIDTH = 250/NORMAL_WIDTH = 450/' "$PROJECT_DIR/dynamic_island.py"
+fi
+
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_DIR"
 
